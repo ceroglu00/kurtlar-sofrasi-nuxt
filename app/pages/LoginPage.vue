@@ -27,7 +27,7 @@
 
   </v-container>
 
-  <Notification :show="snackbar" mesaj="Merhaba Dünya"></Notification>
+  <Notification :show="snackbar" mesaj="Merhaba Dünya" @close="snackbar=false"></Notification>
 
 
 </template>

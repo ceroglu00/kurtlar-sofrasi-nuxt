@@ -1,6 +1,8 @@
 <template>
   <v-snackbar
-      v-model="snackbar"
+      :model-value="show"
+      :timeout="2000"
+      @update:model-value="$emit('close')"
   >
     {{ mesaj }}
 
@@ -8,7 +10,7 @@
       <v-btn
           color="pink"
           variant="text"
-          @click="closeSelf=true"
+          @click="$emit('close')"
       >
         Close
       </v-btn>
@@ -18,21 +20,8 @@
 
 <script setup lang="ts">
 
-var closeSelf = ref(false);
+const emit = defineEmits(['close'])
 
-const snackbar = computed(() => {
-
-  if (closeSelf.value == true) {
-    return false;
-  }
-  if (props.show == true) {
-    setTimeout(() => {
-      closeSelf.value = true;
-    }, 3000)
-    return true;
-  }
-  return false;
-});
 
 const props = defineProps({
   mesaj: {
