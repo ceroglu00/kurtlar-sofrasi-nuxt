@@ -9,4 +9,17 @@
 
 <script lang="ts" setup>
 
+const userStore = useUserStore();
+
+
+onBeforeMount(()=>{
+  AutoLogin();
+})
+
+
+
+function AutoLogin(){
+  userStore.Login();
+}
+
 </script>
