@@ -6,6 +6,7 @@
 
     <v-btn @click="Login" :loading="isLoading" block class="bg-green">Login</v-btn>
 
+    <v-btn @click="snackbar=true">snack</v-btn>
 
     <br>
     <br>
@@ -20,21 +21,26 @@
 
     <v-img v-if="user.avatar" :src="user.avatar" height="150" width="150"></v-img>
 
-    <p>name: {{user.first_name}}</p>
-    <p>email: {{user.email}}</p>
+    <p>name: {{ user.first_name }}</p>
+    <p>email: {{ user.email }}</p>
 
 
   </v-container>
+
+  <Notification :show="snackbar" mesaj="Merhaba Dünya"></Notification>
+
 
 </template>
 
 <script setup lang="ts">
 import axios from 'axios';
+import Notification from "~/components/Notification.vue";
 
 var isLoading = ref(false);
 var router = useRouter();
 var userId = ref();
 
+var snackbar = ref(false);
 
 // var user = ref({
 //   name: null,
@@ -74,12 +80,18 @@ function Sleep(ms) {
 
 async function Test() {
 
-  isLoading.value = true;
-  var result = await axios.get(`https://reqres.in/api/users/${userId.value}`);
+  try {
+    isLoading.value = true;
+    var result = await axios.get(`https://reqres.in/api/users/${userId.value}`);
+    isLoading.value = false;
+
+
+    Object.assign(user, result.data.data);
+  } catch (error) {
+    console.log(error)
+  }
+
   isLoading.value = false;
-
-
-  user = result.data.data;
 
 }
 
