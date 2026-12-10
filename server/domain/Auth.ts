@@ -3,7 +3,8 @@ import {GetUserByUsername} from "#server/domain/dbUser.ts";
 async function Login(username, password) {
     // Kullanıcı var mı yok mu?
     var user = await GetUserByUsername(username);
-    if (user && user[0].password == password) {
+    console.log("user", user);
+    if (user && user.length > 0 && user[0].password == password) {
         // KULLANICI MEVCUT
         return true;
     } else {
@@ -13,7 +14,6 @@ async function Login(username, password) {
 }
 
 
-
-export{
+export {
     Login,
 }
