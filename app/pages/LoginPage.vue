@@ -5,6 +5,7 @@
     <v-text-field v-model="userInfo.password" placeholder="Şifre" type="password"></v-text-field>
 
     <v-btn @click="Login" :loading="isLoading" block class="bg-green">Login</v-btn>
+    <v-btn @click="Register" :loading="isLoading" block class="bg-orange">Register</v-btn>
 
 <!--    <v-btn @click="snackbar=true">snack</v-btn>-->
 
@@ -41,6 +42,22 @@ async function Login() {
 
   if (result==true){
     // Giriş Başarılı
+    router.push("/");
+  }
+
+  isLoading.value = false;
+
+
+}
+
+async function Register() {
+  isLoading.value = true;
+
+
+  var result = userStore.Register(userInfo.value.id, userInfo.value.password);
+
+  if (result==true){
+    // Register Başarılı
     router.push("/");
   }
 

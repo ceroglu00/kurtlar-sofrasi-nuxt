@@ -1,4 +1,4 @@
-import {GetUserByUsername} from "#server/domain/dbUser.ts";
+import {GetUserByUsername, RegisterUser} from "#server/domain/dbUser.ts";
 
 async function Login(username, password) {
     // Kullanıcı var mı yok mu?
@@ -13,7 +13,20 @@ async function Login(username, password) {
     }
 }
 
+async function Register(username, password) {
+    // Kullanıcı var mı yok mu?
+    var user = await RegisterUser(username,password);
+    console.log("user", user);
+    if (user) {
+        // kayıt oldu
+        return true;
+    } else {
+        // kayıt başarısız
+        return false;
+    }
+}
 
 export {
     Login,
+    Register
 }

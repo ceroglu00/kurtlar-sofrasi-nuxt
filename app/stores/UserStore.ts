@@ -10,13 +10,13 @@ export const useUserStore = defineStore('userStore', {
         isLoggedIn: false,
     }),
     actions: {
-        async Login(id, password) {
+        async Login(username, password) {
             // Login işlemi yapılacak
 
 
             console.log("Login işlemi başlatılyor");
 
-            var result = await axios.get(`/users/login?username=${id}&password=${password}`)
+            var result = await axios.get(`/users/login?username=${username}&password=${password}`)
 
 
             if (result.data.result == true) {
@@ -26,7 +26,9 @@ export const useUserStore = defineStore('userStore', {
                 localStorage.setItem('c-username', this.username);
                 localStorage.setItem('c-isLoggedIn', this.isLoggedIn);
 
-                return true;
+                return true
+
+
             } else {
                 //Login başarısız
                 this.Logout();
@@ -51,6 +53,12 @@ export const useUserStore = defineStore('userStore', {
             // api.cagri.com/login?token=qkwhdqwuduqwyd8qwdjopqwkdqwıd0qw&crsf='dqwdqwdqwdqw'
 
             // OBFUSCATE
+        },
+        async Register(username,password){
+            console.log("Register işlemi başlatılyor");
+
+            var result = await axios.get(`/users/register?username=${username}&password=${password}`)
+
         }
     }
 })

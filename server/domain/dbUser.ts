@@ -25,7 +25,7 @@ async function GetUsers() {
     );
 }
 
-async function Register(username, password) {
+async function RegisterUser(username, password) {
     return await Insert(table, {username, password})
 }
 
@@ -35,7 +35,7 @@ export {
     GetUserById,
     GetUserByUsername,
     GetUsers,
-    Register
+    RegisterUser
 }
 
 
