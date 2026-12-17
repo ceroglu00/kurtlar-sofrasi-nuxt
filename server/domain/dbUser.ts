@@ -14,7 +14,7 @@ async function GetUserByUsername(username) {
 
     return await Select(
         table,
-        'id',
+        'id,username,password',
         {column: 'username', value: username});
 }
 

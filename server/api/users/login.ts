@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     const query = getQuery(event);
     console.log(query);
     var loginResult = await Login(query.username, query.password);
-
+    console.log('login result', loginResult)
     if (loginResult) {
         return "Giriş Başarılı"
     } else {

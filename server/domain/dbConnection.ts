@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js'
 
 
-const supabase = createClient('https://xioudbjcdjmjmukfaspl.supabase.co/rest/v1/', 'sb_publishable_txg8ep9yUK3f9EjrkANlUg_POmBfOPT')
+const supabase = createClient('https://xioudbjcdjmjmukfaspl.supabase.co', 'sb_publishable_txg8ep9yUK3f9EjrkANlUg_POmBfOPT')
 
 /**
  * Supabaseden Select komutu çalıştırır
@@ -14,6 +14,12 @@ async function Select(table, columns = null, eq = {column: null, value: null}) {
     // var result = supabase.from(table).select(columns)
     // var data = result.data;
     // var error = result.error;
+
+    console.log("table",table)
+    console.log("columns",columns)
+    console.log("eq",eq)
+
+
     const {data, error} = await supabase.from(table).select(columns).eq(eq.column, eq.value);
 
     if (error) {
