@@ -10,9 +10,15 @@ export default defineEventHandler(async (event) => {
     var loginResult = await Login(query.username, query.password);
     console.log('login result', loginResult)
     if (loginResult) {
-        return "Giriş Başarılı"
+        return {
+            result: true,
+            message: "Giriş Başarılı"
+        }
     } else {
-        return "Hatalı kullanıcı adı veya şifre"
+        return {
+            result: false,
+            message: "Hatalı kullanıcı adı veya şifre"
+        }
     }
 
 

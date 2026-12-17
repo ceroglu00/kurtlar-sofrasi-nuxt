@@ -1,5 +1,8 @@
 // Utilities
 import {defineStore} from 'pinia'
+import axios from "axios";
+
+axios.defaults.baseURL = "http://localhost:3000/api";
 
 export const useUserStore = defineStore('userStore', {
     state: () => ({
@@ -7,13 +10,16 @@ export const useUserStore = defineStore('userStore', {
         isLoggedIn: false,
     }),
     actions: {
-        Login(id, password) {
+        async Login(id, password) {
             // Login işlemi yapılacak
 
 
             console.log("Login işlemi başlatılyor");
 
-            if (id == 'admin' && password == 123) {
+            var result = await axios.get(`/users/login?username=${id}&password=${password}`)
+
+
+            if (result.data.result == true) {
                 //Login başarılı
                 this.username = 'admin'
                 this.isLoggedIn = true;
@@ -35,9 +41,9 @@ export const useUserStore = defineStore('userStore', {
             localStorage.setItem('c-username', '');
             localStorage.setItem('c-isLoggedIn', false);
         },
-        AutoLogin(){
+        AutoLogin() {
             var username = localStorage.getItem("c-username");
-            this.Login(username,hash)
+            this.Login(username, hash)
 
             // qkwhdqwuduqwyd8qwdjopqwkdqwıd0qw
 
